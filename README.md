@@ -37,6 +37,14 @@ The application uses React Context API and useReducer for centralized state mana
 - **JSON Server:** Provides a mock REST API for managing contact data.
 - **Local Storage:** Stores data locally in the browser.
 
+## JSON Server Version
+
+To access the version of the project that uses JSON Server, switch to the `JSON-SERVER` branch:
+
+```bash
+git switch JSON-SERVER
+```
+
 ## Developer
 
 **Arash Zarei**
