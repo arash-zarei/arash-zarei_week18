@@ -4,6 +4,7 @@ import Modal from "../modal/Modal";
 import ContactForm from "../contactForm/ContactForm";
 import { toast } from "react-toastify";
 import { ContactContext } from "../../context/ContactContext";
+import { normalizeContact } from "../../helpers/contactHelpers";
 
 function Header() {
   const [openAddForm, setOpenAddForm] = useState(false);
@@ -14,48 +15,20 @@ function Header() {
     phone: "",
     job: "",
   });
-  const [errors, setErrors] = useState({});
   const { selectGroup, setSelectGroup, updateContacts, search, setSearch } =
     useContext(ContactContext);
 
-  const addContactHandler = () => {
-    const newErrors = {};
-
-    if (!contact.name.trim()) {
-      newErrors.name = "نام را وارد کنید.";
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) {
-      newErrors.email = "ایمیل معتبر نیست.";
-    }
-
-    if (!/^09\d{9}$/.test(contact.phone)) {
-      newErrors.phone = "شماره موبایل معتبر نیست.";
-    }
-
-    setErrors(newErrors);
-
-    if (Object.keys(newErrors).length) return;
-
+  const addContactHandler = (values, { resetForm }) => {
     const newContact = {
+      ...normalizeContact(values),
       id: crypto.randomUUID(),
-      ...contact,
     };
-
     updateContacts({
       type: "ADD_CONTACT",
       payload: newContact,
     });
-
     setOpenAddForm(false);
-
-    setContact({
-      name: "",
-      email: "",
-      phone: "",
-      job: "",
-    });
-
+    resetForm();
     toast("مخاطب جدید اضافه شد.");
   };
 
@@ -68,8 +41,6 @@ function Header() {
       phone: "",
       job: "",
     });
-
-    setErrors({});
   };
 
   const closeRemoveModal = () => {
@@ -128,17 +99,15 @@ function Header() {
           </button>
         )}
       </div>
+
       <Modal
         isOpen={openAddForm}
         onClose={closeModalHandler}
-        onConfirm={addContactHandler}
         title="افزودن مخاطب"
+        confirmText="افزودن"
+        formId="contact-form"
       >
-        <ContactForm
-          contact={contact}
-          errors={errors}
-          setContact={setContact}
-        />
+        <ContactForm contact={contact} onSubmit={addContactHandler} />
       </Modal>
       <Modal
         isOpen={openRemoveModal}

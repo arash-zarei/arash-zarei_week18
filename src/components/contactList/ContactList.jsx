@@ -5,6 +5,7 @@ import styles from "./ContactList.module.css";
 import ContactForm from "../contactForm/ContactForm";
 import { toast } from "react-toastify";
 import { ContactContext } from "../../context/ContactContext";
+import { normalizeContact } from "../../helpers/contactHelpers";
 
 function ContactList() {
   const [openRemoveModal, setOpenRemoveModal] = useState(false);
@@ -16,7 +17,6 @@ function ContactList() {
     phone: "",
     job: "",
   });
-  const [errors, setErrors] = useState({});
   const { filteredContacts, updateContacts } = useContext(ContactContext);
 
   const removeContactHandler = () => {
@@ -28,48 +28,14 @@ function ContactList() {
     toast("مخاطب حذف شد.");
   };
 
-  const editContactHandler = () => {
-    const newErrors = {};
-
-    if (!contact.name.trim()) {
-      newErrors.name = "نام را وارد کنید.";
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) {
-      newErrors.email = "ایمیل معتبر نیست.";
-    }
-
-    if (!/^09\d{9}$/.test(contact.phone)) {
-      newErrors.phone = "شماره موبایل معتبر نیست.";
-    }
-
-    setErrors(newErrors);
-
-    if (Object.keys(newErrors).length) return;
-
-    const updatedContact = {
-      ...contact,
-      name: contact.name.trim(),
-      email: contact.email.trim(),
-      phone: contact.phone.trim(),
-    };
-
+  const editContactHandler = (values, { resetForm }) => {
+    const updatedContact = normalizeContact(values);
     updateContacts({
       type: "EDIT_CONTACT",
       payload: updatedContact,
     });
-
     setOpenEditModal(false);
-
-    setContact({
-      id: "",
-      name: "",
-      email: "",
-      phone: "",
-      job: "",
-    });
-
-    setErrors({});
+    resetForm();
     toast("مخاطب ویرایش شد.");
   };
 
@@ -96,22 +62,14 @@ function ContactList() {
       >
         <h3>آیا از حذف مخاطب اطمینان دارید؟</h3>
       </Modal>
-
       <Modal
         isOpen={openEditModal}
-        onClose={() => {
-          setOpenEditModal(false);
-          setErrors({});
-        }}
-        onConfirm={editContactHandler}
+        onClose={() => setOpenEditModal(false)}
         confirmText="ویرایش"
         title="ویرایش مخاطب"
+        formId="contact-form"
       >
-        <ContactForm
-          contact={contact}
-          setContact={setContact}
-          errors={errors}
-        />
+        <ContactForm contact={contact} onSubmit={editContactHandler} />
       </Modal>
     </div>
   );

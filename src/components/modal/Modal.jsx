@@ -9,6 +9,7 @@ function Modal({
   title,
   confirmText = "تأیید",
   cancelText = "لغو",
+  formId,
 }) {
   if (!isOpen) return null;
 
@@ -23,20 +24,13 @@ function Modal({
 
   return (
     <div className={styles["modal-overlay"]} onClick={onClose}>
-      <div
-        className={styles["modal"]}
-        role="dialog"
-        aria-modal="true"
-        aria-label={title || "پنجره محاوره‌ای"}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className={styles["modal"]} onClick={(e) => e.stopPropagation()}>
         <div className={styles["modal-header"]}>
           {title && <h3>{title}</h3>}
 
           <button
             className={styles["close-btn"]}
             onClick={onClose}
-            aria-label="بستن"
             type="button"
           >
             &times;
@@ -56,8 +50,9 @@ function Modal({
 
           <button
             className={styles["confirm-btn"]}
-            onClick={handleConfirm}
-            type="button"
+            onClick={formId ? undefined : handleConfirm}
+            type={formId ? "submit" : "button"}
+            form={formId}
           >
             {confirmText}
           </button>
