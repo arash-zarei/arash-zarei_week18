@@ -39,10 +39,10 @@ The application uses React Context API and useReducer for centralized state mana
 
 ## JSON Server Version
 
-To access the version of the project that uses JSON Server, switch to the `JSON-SERVER` branch:
+To access the version of the project that uses JSON Server, switch to the `json-server` branch:
 
 ```bash
-git switch JSON-SERVER
+git switch json-server
 ```
 
 ## Developer
