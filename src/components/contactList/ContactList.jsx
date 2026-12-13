@@ -17,44 +17,57 @@ function ContactList() {
     phone: "",
     job: "",
   });
-  const { filteredContacts, updateContacts } = useContext(ContactContext);
 
-  const removeContactHandler = () => {
-    updateContacts({
-      type: "REMOVE_CONTACT",
-      payload: openRemoveModal,
-    });
-    setOpenRemoveModal(false);
-    toast("مخاطب حذف شد.");
+  const { filteredContacts, updateContacts, loading, error } =
+    useContext(ContactContext);
+
+  const removeContactHandler = async () => {
+    try {
+      await updateContacts({
+        type: "REMOVE_CONTACT",
+        payload: openRemoveModal,
+      });
+      setOpenRemoveModal(false);
+      toast.success("مخاطب حذف شد.");
+    } catch {
+      toast.error("حذف مخاطب ناموفق بود.");
+    }
   };
 
-  const editContactHandler = (values, { resetForm }) => {
+  const editContactHandler = async (values, { resetForm }) => {
     const updatedContact = normalizeContact(values);
-    updateContacts({
-      type: "EDIT_CONTACT",
-      payload: updatedContact,
-    });
-    setOpenEditModal(false);
-    resetForm();
-    toast("مخاطب ویرایش شد.");
+
+    try {
+      await updateContacts({
+        type: "EDIT_CONTACT",
+        payload: updatedContact,
+      });
+      setOpenEditModal(false);
+      resetForm();
+      toast.success("مخاطب ویرایش شد.");
+    } catch {
+      toast.error("ویرایش مخاطب ناموفق بود.");
+    }
   };
+
+  if (loading) {
+    return <p className={styles['loading-text']}>در حال دریافت مخاطبین...</p>;
+  }
 
   return (
     <div className={styles["contact-list"]}>
-      {filteredContacts.length ? (
-        filteredContacts.map((contact) => (
-          <ContactItem
-            key={contact.id}
-            contact={contact}
-            setOpenRemoveModal={setOpenRemoveModal}
-            setOpenEditModal={setOpenEditModal}
-            setContact={setContact}
-          />
-        ))
-      ) : (
-        <p>لیست مخاطبین خالی میباشد.</p>
-      )}
-
+      {error && <p role="alert">{error}</p>}
+      {filteredContacts.length
+        ? filteredContacts.map((contact) => (
+            <ContactItem
+              key={contact.id}
+              contact={contact}
+              setOpenRemoveModal={setOpenRemoveModal}
+              setOpenEditModal={setOpenEditModal}
+              setContact={setContact}
+            />
+          ))
+        : !error && <p>لیست مخاطبین خالی میباشد.</p>}
       <Modal
         isOpen={!!openRemoveModal}
         onClose={() => setOpenRemoveModal(false)}

@@ -1,3 +1,8 @@
+.loading-text {
+    text-align: center;
+    margin-top: 20px;
+}
+
 .contact-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -7,7 +12,7 @@
     padding: 4px 24px;
 }
 
-.contact-list > p {
+.contact-list>p {
     grid-column: 1 / -1;
     display: flex;
     align-items: center;

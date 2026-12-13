@@ -1,5 +1,8 @@
 export const reducer = (state, action) => {
   switch (action.type) {
+    case "SET_CONTACTS":
+      return action.payload;
+
     case "ADD_CONTACT":
       return [...state, action.payload];
 

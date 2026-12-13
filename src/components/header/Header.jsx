@@ -18,18 +18,23 @@ function Header() {
   const { selectGroup, setSelectGroup, updateContacts, search, setSearch } =
     useContext(ContactContext);
 
-  const addContactHandler = (values, { resetForm }) => {
+  const addContactHandler = async (values, { resetForm }) => {
     const newContact = {
       ...normalizeContact(values),
       id: crypto.randomUUID(),
     };
-    updateContacts({
-      type: "ADD_CONTACT",
-      payload: newContact,
-    });
-    setOpenAddForm(false);
-    resetForm();
-    toast("مخاطب جدید اضافه شد.");
+
+    try {
+      await updateContacts({
+        type: "ADD_CONTACT",
+        payload: newContact,
+      });
+      setOpenAddForm(false);
+      resetForm();
+      toast.success("مخاطب جدید اضافه شد.");
+    } catch {
+      toast.error("افزودن مخاطب ناموفق بود.");
+    }
   };
 
   const closeModalHandler = () => {
