@@ -1,0 +1,15 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: Vazirmatn;
+    src: url('./assets/font/Vazirmatn.woff2');
+}
+
+body,
+input {
+    font-family: Vazirmatn;
+}

@@ -1,0 +1,31 @@
+.contact-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin-top: 20px;
+    padding: 4px 24px;
+}
+
+.contact-list > p {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    margin: 0;
+    padding: 24px;
+    color: #8a96a5;
+    font-size: 15px;
+    background-color: #ffffff;
+    border: 1px dashed #dce3eb;
+    border-radius: 12px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .contact-list {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}

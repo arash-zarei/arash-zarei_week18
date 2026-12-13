@@ -1,0 +1,138 @@
+.header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px 24px;
+    background-color: #ffffff;
+    border: 1px solid #e9edf2;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    position: sticky;
+    top: 0;
+}
+
+.header p {
+    margin: 0;
+    color: #263445;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 180px;
+    height: 42px;
+    padding: 0 14px;
+    color: #263445;
+    font-size: 14px;
+    background-color: #f7f9fc;
+    border: 1px solid #e1e7ef;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.search-input::placeholder {
+    color: #9aa5b1;
+}
+
+.search-input:focus {
+    background-color: #ffffff;
+    border-color: #009de0;
+    box-shadow: 0 0 0 3px rgba(0, 157, 224, 0.1);
+}
+
+.action-btns {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.action-btns button {
+    height: 40px;
+    padding: 0 16px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.action-btns button:hover {
+    transform: translateY(-1px);
+}
+
+.add-btn {
+    color: #ffffff;
+    background-color: #009de0;
+}
+
+.add-btn:hover {
+    background-color: #0086c1;
+}
+
+.delete-btn {
+    color: #dc3545;
+    background-color: #fff0f1;
+}
+
+.de-delete-btn {
+    opacity: .5;
+}
+
+.de-delete-btn:hover {
+    cursor: not-allowed;
+}
+
+.delete-btn:hover {
+    background-color: #ffe0e3;
+}
+
+.back-btn {
+    color: #475569;
+    background-color: #eef1f5;
+}
+
+.back-btn:hover {
+    background-color: #e1e6ed;
+}
+
+.select-group-btn {
+    color: #087eaa;
+    background-color: #e8f7fd;
+}
+
+.select-group-btn:hover {
+    background-color: #d6f1fc;
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .header p {
+        width: 100%;
+    }
+
+    .search-input {
+        flex-basis: 100%;
+    }
+
+    .action-btns {
+        width: 100%;
+    }
+
+    .action-btns button {
+        flex: 1;
+        padding: 0 10px;
+    }
+}
